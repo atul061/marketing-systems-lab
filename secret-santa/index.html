@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092c21">
+<title>Secret Santa 2026 · LevelUp IAS</title>
+<meta name="description" content="LevelUp IAS office Secret Santa: join, reveal your recipient and celebrate together.">
+<meta property="og:title" content="LevelUp Secret Santa 2026 🎅">
+<meta property="og:description" content="Add your name before the lucky draw. Gifts on 24 Dec, in office.">
+<meta property="og:image" content="https://atul061.github.io/marketing-systems-lab/secret-santa/assets/santa-sleigh.webp">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{
+  --paper:#fffaf0;--cream:#f8eedc;--ink:#25352c;--muted:#6b7166;
+  --green:#135238;--deep:#092c21;--sage:#e3f1e3;--red:#c3313d;--red-deep:#98222d;
+  --gold:#e9b952;--gold-soft:#ffe4a0;--line:#e9deca;--shadow:0 16px 42px #00120d65;
+  --serif:Georgia,'Times New Roman',serif;--sans:'Trebuchet MS','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{min-width:300px;background:#062b21}
+body{margin:0;color:var(--ink);font-family:var(--sans);min-height:100vh;isolation:isolate;background:radial-gradient(ellipse at 20% 5%,#225b3b 0,#0c392a 35%,#061f18 100%);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c68d28;outline-offset:3px}
+button[disabled]{cursor:not-allowed;opacity:.55}
+[hidden]{display:none!important}
+.snowfield{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(circle,#fff8e3a6 1px,transparent 1.8px) 0 0/79px 87px,radial-gradient(circle,#e6f4e341 .8px,transparent 1.6px) 15px 30px/47px 63px}
+.snowflake{position:absolute;top:-20px;color:#fdf9e8;opacity:.7;font-size:var(--size);left:var(--x);animation:snowfall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes snowfall{0%{transform:translate3d(-10px,-20px,0) rotate(0deg)}100%{transform:translate3d(40px,105vh,0) rotate(270deg)}}
+.wrap{max-width:1320px;padding:0 32px 24px;margin:auto;position:relative}
+.lights{position:relative;display:flex;align-items:flex-start;justify-content:space-around;gap:5px;margin:0 -8px;height:55px;padding:7px 8px 0;overflow:hidden}
+.lights::before{content:"";position:absolute;inset:-49px -6% auto;height:69px;border-bottom:2px solid #032219;border-radius:0 0 50% 50%;filter:drop-shadow(0 1px 1px #a0ba8a44)}
+.light{position:relative;display:block;flex:0 0 10px;width:10px;height:17px;background:var(--bulb);border-radius:38% 38% 54% 54%;margin-top:var(--hang);box-shadow:0 0 8px 2px var(--bulb),0 0 22px 4px color-mix(in srgb,var(--bulb) 45%,transparent);animation:lightglow 2.7s ease-in-out infinite alternate;animation-delay:var(--delay)}
+.light::before{content:"";width:8px;height:5px;position:absolute;top:-4px;left:1px;background:#24352b;border-radius:2px}
+.light::after{content:"";width:2px;height:8px;position:absolute;left:3px;top:3px;border-radius:2px;background:#ffffff9c;transform:rotate(10deg)}
+@keyframes lightglow{0%,20%{opacity:.8;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.25)}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 3px 18px;border-bottom:1px solid #f2dba82c}
+.brand{display:flex;align-items:center;gap:4px;font-weight:800;letter-spacing:-.025em;color:#fff8e7;font-size:20px}
+.brand-mark{display:block;flex:none;width:58px;height:58px;object-fit:contain}
+.top-actions{display:flex;align-items:center;gap:15px}
+.event-year{font-weight:600;font-size:13px;color:#f8d98a}
+.org-link{background:#ffffff12;border:1px solid #f6e0a64d;color:#fff5d7;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700}
+.org-link:hover{background:#ffffff24}
+.demo{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #e6b75c60;color:#fce2a6;background:#402b2180;border-radius:8px;font-size:12px;line-height:1.5;margin:15px 0 0}
+.demo strong{white-space:nowrap}.demo span{flex:1}.demo code{color:#fff}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:25px;align-items:start;margin:19px 0 24px}
+.hero{overflow:hidden;isolation:isolate;min-width:0;border-radius:22px;border:1px solid #edc57070;background:#10432e;color:#fff9eb;box-shadow:var(--shadow)}
+.scene{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:.85;background:#073c29}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#002519a8 0%,#00251924 23%,transparent 42%)}
+.hero-top{text-align:center;padding:30px 18px 0;position:relative;z-index:1;text-shadow:0 2px 10px #002217c9}
+.season{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-soft);display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 13px}
+.season::before,.season::after{content:"✦";font-size:12px;color:#f8ce6f}
+.hero h1{font:bold clamp(48px,5.3vw,78px)/.98 var(--serif);margin:0;letter-spacing:-.045em;color:#fffaf1}
+.hero h1 em{font-style:italic;color:#ffdc85;letter-spacing:-.055em}
+.lede{font-size:15px;line-height:1.45;color:#ffeed0;max-width:430px;font-weight:600;margin:12px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:18px 20px;background:linear-gradient(120deg,#104b32,#092d21);border-top:1px solid #f2dba844}
+.stat{padding:0 13px;border-right:1px solid #e4d5ac44;min-width:0;text-align:center}
+.stat:first-child{padding-left:0}.stat:last-child{border-right:0;padding-right:0}
+.stat .n{font:bold 27px/1.15 var(--serif);letter-spacing:-.035em;color:#ffe2a0;white-space:nowrap}
+.stat .l{font-size:12px;color:#e1eedc;margin-top:5px}
+.right-stack{display:grid;gap:15px;min-width:0}
+.app-shell{position:relative;background:var(--paper);border:1px solid #dcb76b;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.app-shell::before{content:"";display:block;height:9px;background:repeating-linear-gradient(-45deg,#d23c46 0 12px,#fff2dd 12px 24px,#1c7450 24px 36px,#fff2dd 36px 48px)}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);padding:10px 16px;gap:7px;background:#f7eedc}
+.tab{padding:12px 6px;border:1px solid transparent;background:none;color:#5c685e;border-radius:10px;font-size:14px;font-weight:700;flex:1;white-space:nowrap}
+.tab[aria-selected=true]{color:#fff9e7;background:#16563c;border-color:#16563c;box-shadow:0 3px 7px #164b3326;font-weight:800}
+.tab:hover:not([aria-selected=true]){color:var(--green);background:#e9e8d5}
+.tab-icon{margin-right:4px;font-size:16px;line-height:1}
+.card{background:var(--paper);padding:26px 28px 27px;min-width:0}
+.card h2{font:bold 32px/1.13 var(--serif);letter-spacing:-.04em;color:var(--deep);margin:0 0 8px}
+.card-title{display:flex;align-items:center;gap:10px}
+.card-title .festive-icon{font-size:36px;font-weight:normal;line-height:1;flex:none}
+.card p.sub{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 16px}
+.card p.sub b{color:var(--green)}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px;color:var(--ink)}
+label small{font-size:11px;color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;min-width:0;min-height:43px;font-size:16px;padding:10px 12px;background:#fffefb;border:1px solid #ddd5c4;border-radius:9px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#898d80;font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:#418565;box-shadow:0 0 0 3px #41856518}
+textarea{resize:vertical;min-height:65px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pin{letter-spacing:.35em;text-align:center;font-weight:700}.pin::placeholder{letter-spacing:.35em}
+.pin-note{display:flex;align-items:center;gap:7px;font-size:12px;color:#687569;line-height:1.5;margin:8px 0 0}
+.pin-note::before{content:"🔒";font-size:12px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(130deg,#d33a43,#b32131);color:#fff;border:1px solid #ac2835;border-radius:11px;font-size:15px;font-weight:800;line-height:1.25;padding:14px 17px;width:100%;margin-top:17px;min-height:49px;box-shadow:0 4px 0 #842132,0 7px 14px #9d313825;transition:background .15s,transform .1s,box-shadow .1s}
+.btn:hover:not([disabled]){background:#a62333}
+.btn:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 #842132}
+.btn.gold{background:var(--green);color:#fff;box-shadow:0 3px 0 #083b29;border-color:#124b34}.btn.gold:hover:not([disabled]){background:var(--deep)}
+.btn.ghost{background:transparent;color:var(--green);border-color:#d4d9c7;box-shadow:none}
+.btn.ghost:hover:not([disabled]){background:var(--sage)}
+.btn.small{width:auto;padding:8px 11px;min-height:34px;font-size:12px;margin:0;box-shadow:none}
+.msg{font-size:13px;line-height:1.5;margin:12px 0 0}.msg:empty{display:none}
+.msg.err{color:var(--red-deep)}.msg.ok{color:var(--green)}
+.done{text-align:center;padding:40px 8px 25px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.done .big{width:86px;height:86px;display:grid;place-items:center;background:#f8e9c6;color:var(--green);border:2px dashed #c9a04f;border-radius:50%;font-size:42px;margin-bottom:14px}
+.done h3{font:bold 30px/1.15 var(--serif);margin:4px 0 10px;color:var(--deep)}
+.done p{color:var(--muted);font-size:14px;line-height:1.65;max-width:400px;margin:5px 0}
+.done .btn{max-width:330px}
+.steps{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
+.step{display:flex;align-items:center;gap:13px;padding:12px 15px;border:1px solid #f1d4a443;border-radius:13px;background:#164b34;color:#e5efdf;font-size:13px;line-height:1.45}
+.step .step-icon{flex:0 0 39px;width:39px;height:39px;border-radius:10px;display:grid;place-items:center;font-size:23px;background:#f7e8c6;color:#7d2632}
+.step b{display:block;color:#ffde95;font-size:13px;line-height:1.3;margin:0 0 3px}
+.whatis{padding:14px 16px;border:1px solid #efc56966;border-radius:13px;background:#164b34;color:#e5efdf;font-size:13px;line-height:1.55}
+.whatis b{display:block;color:#ffde95;font-size:14px;margin:0 0 4px}
+.rules-what{background:var(--sage);border-radius:11px;padding:13px 15px;font-size:14px;line-height:1.55;color:var(--ink);margin:4px 0 0}
+.rules-what b{display:block;color:var(--deep);margin-bottom:3px}
+.step.now{border-color:#efc569;background:#285d3b;box-shadow:inset 3px 0 0 #e7b54e}
+.roster{background:#fff7e6;border:1px solid #dfbc7c;border-radius:18px;padding:23px 25px;margin-bottom:20px;box-shadow:var(--shadow)}
+.roster h2{font:bold 27px/1.15 var(--serif);letter-spacing:-.04em;margin:0 0 6px;color:var(--deep)}
+.roster .sub{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}
+.wall{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#edf2e3;border:1px solid #d3dec9;border-radius:100px;padding:8px 12px;color:#155239;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.chip.me{background:var(--green);color:white;border-color:var(--green)}.empty{font-size:13px;color:var(--muted)}
+.rules{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.rules li{display:flex;align-items:flex-start;gap:13px;border-bottom:1px solid var(--line);padding:13px 0;color:var(--muted);font-size:13px;line-height:1.55}
+.rules li:last-child{border-bottom:0}.rules b{color:var(--ink)}
+.rules .ic{display:grid;place-items:center;flex:0 0 37px;width:37px;height:37px;background:var(--sage);border-radius:9px;font-size:18px}
+.reveal{margin-top:20px;perspective:1200px}
+.flip{display:grid;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,.7,.22,1);min-height:305px}
+.flip.on{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:14px;padding:24px;overflow-wrap:anywhere;min-width:0}
+.front{background:repeating-linear-gradient(45deg,#b6313d 0 20px,#a42334 20px 40px);color:#fff;position:relative;overflow:hidden;border:3px solid #edae57}
+.front .unbox-icon{font-size:88px;filter:drop-shadow(0 8px 8px #54132069);animation:gift-wiggle .45s ease-in-out infinite alternate}
+@keyframes gift-wiggle{from{transform:rotate(-7deg) scale(.97)}to{transform:rotate(7deg) scale(1.05)}}
+.back{transform:rotateY(180deg);background:radial-gradient(circle,#ffe2a219 1px,transparent 2px) 3px 2px/25px 25px,radial-gradient(ellipse at center,#246745,#092e22);color:#fff9e9;border:2px solid #dfb966;box-shadow:inset 0 0 0 7px #103c2f}
+.back .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--gold-soft)}
+.back .who{font:bold clamp(30px,5vw,48px)/1.05 var(--serif);letter-spacing:-.05em;max-width:100%;margin:12px 0 5px;color:var(--gold-soft)}
+.back .team{font-size:14px;color:#d2e5d4}
+.back .hint{margin-top:17px;background:#ffffff13;border:1px solid #ffffff20;border-radius:9px;padding:12px;font-size:13px;line-height:1.5;color:#f3f9ef;max-width:100%}
+.back .tiny{font-size:12px;color:#d2e5d4;line-height:1.65;margin-top:15px}
+#org{margin:20px 0;scroll-margin-top:15px}
+#org>.card{border:1px solid #dfbc7c;border-radius:15px}
+#orgLogin form{max-width:440px}
+#orgPanel .btn{max-width:440px}
+#orgPanel .table-wrap{overflow-x:auto;margin-top:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.tbl th{color:var(--muted);font-size:12px;font-weight:600}.tbl td.act{text-align:right;white-space:nowrap}.tbl .h{font-size:12px;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;border-radius:50px;padding:6px 10px;font-size:12px;font-weight:750}
+.pill.open{background:var(--sage);color:var(--green)}.pill.drawn{background:#fae6e3;color:var(--red)}
+.inline{display:flex;align-items:center;gap:7px;margin-top:8px}.inline input{min-width:100px;width:120px;padding:6px 8px;min-height:35px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #f9df9b35;padding:18px 0;font-size:12px;color:#d9e4d2}
+footer button{border:0;background:none;color:var(--gold-soft);font-weight:700;font-size:12px;text-decoration:underline}
+#stage{position:fixed;inset:0;overflow:auto;z-index:50;background:radial-gradient(circle,#ffe9bb70 1px,transparent 2px) 0 0/49px 55px,radial-gradient(ellipse at 50% 32%,#2f7451,#082d20 80%);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff9e9;flex-direction:column}
+#stage.show{display:flex}
+.stage-motifs{font-size:clamp(37px,5vw,66px);margin-bottom:20px;letter-spacing:.13em;filter:drop-shadow(0 6px 9px #092719)}
+#stage .k{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+#stage .roll{font:bold clamp(43px,9vw,94px)/1.08 var(--serif);letter-spacing:-.045em;overflow-wrap:anywhere;max-width:100%;margin:28px 0 15px;min-height:1.15em;color:#ffe5a3}
+#stage p{max-width:680px;font-size:clamp(15px,2vw,22px);color:#e2eddd;line-height:1.6}
+#stage .btn{width:auto;background:var(--gold-soft);color:var(--deep);border-color:#e2b459;box-shadow:0 3px 0 #a7803c}
+@media(max-width:1000px){
+  .wrap{padding-inline:22px}.main-grid{gap:17px}.hero-top{padding:30px 10px 0}.hero h1{font-size:clamp(45px,6.2vw,67px)}.scene{aspect-ratio:.77}.card{padding:24px 21px}.tabs{gap:5px;padding-inline:12px}.stat .n{font-size:22px}.stat .l{font-size:11px}.stat{padding-inline:8px}.stats{padding-inline:13px}.step{padding:11px 12px}
+}
+@media(max-width:720px){
+  .wrap{padding-inline:13px}.lights{height:43px;margin-inline:-3px}.light{width:8px;flex-basis:8px;height:14px}.light:nth-child(even){display:none}
+  .topbar{padding:3px 1px 12px}.brand{font-size:17px;gap:3px}.brand-mark{width:46px;height:46px}.event-year{display:none}.org-link{padding:8px 10px;font-size:11px}
+  .main-grid{grid-template-columns:1fr;margin:13px 0 15px;gap:15px}.hero{border-radius:18px}.scene{aspect-ratio:.91}.hero-top{padding:23px 9px 0}.hero h1{font-size:clamp(42px,10vw,62px)}.season{font-size:11px;letter-spacing:.11em;margin-bottom:10px}.lede{font-size:13px;line-height:1.4;margin-top:8px;max-width:85%}.stats{padding:12px 11px}.stat .n{font-size:21px}.stat .l{font-size:10px}
+  .app-shell{border-radius:17px}.tabs{gap:5px;padding:8px 9px}.tab{padding:10px 3px;font-size:12px}.tab-icon{font-size:14px;margin-right:3px}.card{padding:22px 18px 26px}.card h2{font-size:28px}.card-title .festive-icon{font-size:31px}
+  .step{padding:10px 12px}.step .step-icon{width:34px;height:34px;flex-basis:34px;font-size:20px}.roster{padding:19px 16px}.demo{font-size:11px;padding:8px 10px;display:block}.demo strong{margin-right:5px}.tbl{min-width:430px}.tbl td.act .btn{display:block;margin:2px 0 5px auto}.top-actions{gap:8px}
+}
+@media(max-width:350px){.hero h1{font-size:39px}.stats .n{font-size:18px}.stat{padding-inline:5px}.tab{font-size:11px}.tab-icon{margin-right:1px}.row{gap:7px}.card{padding-inline:15px}.season{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.snowflake{display:none}}
+</style>
+</head>
+<body>
+<div class="snowfield" aria-hidden="true"><span class="snowflake" style="--x:16%;--size:15px;--duration:18s;--delay:-17s">❄</span><span class="snowflake" style="--x:83%;--size:11px;--duration:13s;--delay:-18s">❄</span><span class="snowflake" style="--x:54%;--size:19px;--duration:18s;--delay:-16s">❄</span><span class="snowflake" style="--x:97%;--size:19px;--duration:17s;--delay:-8s">❄</span><span class="snowflake" style="--x:1%;--size:19px;--duration:11s;--delay:-4s">❄</span><span class="snowflake" style="--x:37%;--size:11px;--duration:17s;--delay:-1s">❄</span><span class="snowflake" style="--x:88%;--size:17px;--duration:15s;--delay:-7s">❄</span><span class="snowflake" style="--x:51%;--size:14px;--duration:15s;--delay:-12s">❄</span><span class="snowflake" style="--x:49%;--size:18px;--duration:11s;--delay:-11s">❄</span><span class="snowflake" style="--x:12%;--size:18px;--duration:18s;--delay:-10s">❄</span><span class="snowflake" style="--x:37%;--size:17px;--duration:12s;--delay:-10s">❄</span><span class="snowflake" style="--x:4%;--size:15px;--duration:15s;--delay:-15s">❄</span><span class="snowflake" style="--x:55%;--size:11px;--duration:16s;--delay:-18s">❄</span><span class="snowflake" style="--x:64%;--size:11px;--duration:16s;--delay:-17s">❄</span><span class="snowflake" style="--x:97%;--size:19px;--duration:17s;--delay:-13s">❄</span><span class="snowflake" style="--x:68%;--size:14px;--duration:16s;--delay:-16s">❄</span><span class="snowflake" style="--x:66%;--size:18px;--duration:10s;--delay:-8s">❄</span><span class="snowflake" style="--x:99%;--size:12px;--duration:10s;--delay:-17s">❄</span><span class="snowflake" style="--x:86%;--size:11px;--duration:16s;--delay:-16s">❄</span><span class="snowflake" style="--x:19%;--size:17px;--duration:13s;--delay:-4s">❄</span><span class="snowflake" style="--x:81%;--size:17px;--duration:17s;--delay:-18s">❄</span><span class="snowflake" style="--x:33%;--size:18px;--duration:16s;--delay:-10s">❄</span><span class="snowflake" style="--x:71%;--size:18px;--duration:17s;--delay:-13s">❄</span><span class="snowflake" style="--x:56%;--size:13px;--duration:14s;--delay:-9s">❄</span><span class="snowflake" style="--x:2%;--size:10px;--duration:12s;--delay:-15s">❄</span></div>
+<div class="wrap">
+  <div class="lights" aria-hidden="true"><span class="light" style="--bulb:#ffd065;--hang:6px;--delay:-0.00s"></span><span class="light" style="--bulb:#ff6976;--hang:7px;--delay:-0.36s"></span><span class="light" style="--bulb:#a4f79b;--hang:9px;--delay:-0.72s"></span><span class="light" style="--bulb:#8dd7ff;--hang:11px;--delay:-1.08s"></span><span class="light" style="--bulb:#ffdb83;--hang:13px;--delay:-1.44s"></span><span class="light" style="--bulb:#fa5060;--hang:14px;--delay:-1.80s"></span><span class="light" style="--bulb:#ffd065;--hang:16px;--delay:-0.00s"></span><span class="light" style="--bulb:#ff6976;--hang:17px;--delay:-0.36s"></span><span class="light" style="--bulb:#a4f79b;--hang:18px;--delay:-0.72s"></span><span class="light" style="--bulb:#8dd7ff;--hang:19px;--delay:-1.08s"></span><span class="light" style="--bulb:#ffdb83;--hang:20px;--delay:-1.44s"></span><span class="light" style="--bulb:#fa5060;--hang:20px;--delay:-1.80s"></span><span class="light" style="--bulb:#ffd065;--hang:20px;--delay:-0.00s"></span><span class="light" style="--bulb:#ff6976;--hang:20px;--delay:-0.36s"></span><span class="light" style="--bulb:#a4f79b;--hang:20px;--delay:-0.72s"></span><span class="light" style="--bulb:#8dd7ff;--hang:20px;--delay:-1.08s"></span><span class="light" style="--bulb:#ffdb83;--hang:19px;--delay:-1.44s"></span><span class="light" style="--bulb:#fa5060;--hang:18px;--delay:-1.80s"></span><span class="light" style="--bulb:#ffd065;--hang:17px;--delay:-0.00s"></span><span class="light" style="--bulb:#ff6976;--hang:16px;--delay:-0.36s"></span><span class="light" style="--bulb:#a4f79b;--hang:14px;--delay:-0.72s"></span><span class="light" style="--bulb:#8dd7ff;--hang:13px;--delay:-1.08s"></span><span class="light" style="--bulb:#ffdb83;--hang:11px;--delay:-1.44s"></span><span class="light" style="--bulb:#fa5060;--hang:9px;--delay:-1.80s"></span><span class="light" style="--bulb:#ffd065;--hang:7px;--delay:-0.00s"></span><span class="light" style="--bulb:#ff6976;--hang:6px;--delay:-0.36s"></span></div>
+  <header class="topbar">
+    <div class="brand"><img class="brand-mark" src="assets/logo.webp" alt="" width="58" height="58"> LevelUp IAS</div>
+    <div class="top-actions"><span class="event-year">Christmas 2026</span><button class="org-link" type="button" id="orgLink">Organiser</button></div>
+  </header>
+  <div class="demo" id="demoBar" hidden><strong>Demo mode</strong><span>Sample registrations stay in this browser. Organiser demo key: <b>demo</b>. Connect the Google Sheet for the team event.</span></div>
+  <main>
+    <div class="main-grid">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="scene">
+          <img src="assets/santa-sleigh.webp" alt="A cheerful Santa in a red and gold sleigh, with a reindeer, a decorated Christmas tree, snowy pines and a pile of wrapped gifts." width="1086" height="1448" fetchpriority="high">
+          <div class="hero-top">
+            <div class="season">Christmas at LevelUp IAS</div>
+            <h1 id="hero-title">Secret <em>Santa</em></h1>
+            <p class="lede">Ho ho ho! Let the gifting begin.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n" id="sCount">–</div><div class="l">Santas joined</div></div>
+          <div class="stat"><div class="n" id="sDraw">–</div><div class="l" id="sDrawL">Lucky draw</div></div>
+          <div class="stat"><div class="n" id="sBudget">₹500–600</div><div class="l">Gift budget</div></div>
+        </div>
+      </section>
+      <div class="right-stack">
+      <div class="app-shell">
+<div class="tabs" role="tablist" aria-label="Secret Santa">
+    <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-join" id="tab-join" data-tab="join"><span class="tab-icon" aria-hidden="true">🎅</span>Join</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-reveal" id="tab-reveal" data-tab="reveal"><span class="tab-icon" aria-hidden="true">🎁</span>My giftee</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-rules" id="tab-rules" data-tab="rules"><span class="tab-icon" aria-hidden="true">🎄</span>Rules</button>
+  </div>  <section data-panel="join" role="tabpanel" id="panel-join" aria-labelledby="tab-join">
+    <div class="card" id="joinCard">
+      <h2 class="card-title"><span class="festive-icon" aria-hidden="true">🎅</span>Join Santa’s list!</h2>
+      <p class="sub">Entries close <b class="dClose"></b>. Lucky draw at <b class="dDraw"></b>.</p>
+      <form id="joinForm" novalidate>
+        <label for="jName">Your full name</label>
+        <input id="jName" maxlength="40" autocomplete="name" placeholder="e.g. Riya Sharma" required>
+        <label for="jTeam">Team <small>(optional)</small></label>
+        <input id="jTeam" maxlength="40" placeholder="e.g. Marketing, Academics, Front desk">
+        <div class="row">
+          <div><label for="jPin">Choose a 4-digit PIN</label><input id="jPin" class="pin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="••••"></div>
+          <div><label for="jPin2">Repeat PIN</label><input id="jPin2" class="pin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="••••"></div>
+        </div>
+        <p class="pin-note">Keep your PIN handy. It unlocks your gift recipient after the draw.</p>
+        <button class="btn" type="submit" id="jBtn">Count me in 🎁</button>
+        <div class="msg" id="jMsg" role="status"></div>
+      </form>
+      <div id="joinDone" class="done" hidden>
+        <div class="big" aria-hidden="true">🎉</div>
+        <h3 id="jDoneTitle">You're in!</h3>
+        <p>Remember your PIN. After the draw on <b class="dDraw"></b>, return to this page to reveal who you are gifting.</p>
+        <button class="btn" type="button" id="jGoReveal">Go to my giftee</button>
+        <button class="btn ghost" type="button" id="jAgain">Add another person</button>
+      </div>
+      <div id="joinClosed" class="done" hidden>
+        <div class="big">🔒</div>
+        <h3 id="jClosedTitle">The draw is done</h3>
+        <p id="jClosedText">Registrations are closed. Already joined? Use your PIN to discover your recipient.</p>
+        <button class="btn" type="button" id="jClosedReveal">Reveal my giftee</button>
+      </div>
+    </div>
+
+  </section>
+  <section data-panel="reveal" role="tabpanel" id="panel-reveal" aria-labelledby="tab-reveal" hidden>
+    <div class="card">
+      <h2 class="card-title"><span class="festive-icon" aria-hidden="true">🎁</span>Your secret recipient</h2>
+      <div id="revWait">
+        <p class="sub">The lucky draw happens on <b class="dDraw"></b>. Come back after it and use your PIN here.</p>
+        <div class="done"><div class="big">⏳</div><p id="revWaitTxt"></p></div>
+      </div>
+      <div id="revForm" hidden>
+        <p class="sub">Select your name and enter your four-digit PIN somewhere private.</p>
+        <form id="rForm" novalidate>
+          <label for="rName">Your name</label>
+          <select id="rName"><option value="">Select your name</option></select>
+          <label for="rPin">Your PIN</label>
+          <input id="rPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+          <button class="btn" type="submit" id="rBtn">Reveal my giftee</button>
+          <div class="msg" id="rMsg" role="status"></div>
+        </form>
+      </div>
+      <div class="reveal" id="revCard" hidden>
+        <div class="flip" id="flip">
+          <div class="face front"><div class="unbox-icon" aria-hidden="true">🎁</div><p>Unwrapping…</p></div>
+          <div class="face back">
+            <div class="k">You are the Secret Santa for</div>
+            <div class="who" id="gName"></div>
+            <div class="team" id="gTeam"></div>
+            <div class="hint" id="gHint" hidden></div>
+            <div class="tiny">Budget: <b class="budgetTxt"></b> · Gift day: <b class="dGift"></b>, in office<br>Keep it secret till the end 🤐</div>
+          </div>
+        </div>
+        <button class="btn ghost" type="button" id="rHide">Hide your recipient</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="rules" role="tabpanel" id="panel-rules" aria-labelledby="tab-rules" hidden>
+    <div class="card">
+      <h2 class="card-title"><span class="festive-icon" aria-hidden="true">🎄</span>The festive rules</h2>
+      <div class="rules-what"><b>What is Secret Santa?</b>Everyone adds their name. A lucky draw secretly gives each person one colleague to buy a gift for. Everyone gives one gift and gets one gift, and nobody knows who their Santa is until the end.</div>
+      <ul class="rules">
+        <li><span class="ic">💸</span><span><b>Budget: <span class="budgetTxt"></span>.</b> Spending more is fine. Spending less isn’t.</span></li>
+        <li><span class="ic">🎲</span><span><b>Lucky draw on <span class="dDraw"></span>.</b> Entries close <span class="dClose"></span>.</span></li>
+        <li><span class="ic">🤫</span><span><b>Keep it secret till the end.</b> Don't tell the person you're gifting that you're their Secret Santa. Don't tell anyone else either.</span></li>
+        <li><span class="ic">🎀</span><span><b>Wrap it and write their name on it,</b> not yours.</span></li>
+        <li><span class="ic">🏢</span><span><b>Gift exchange on <span class="dGift"></span>, in office.</b> Bring it in that morning.</span></li>
+        <li><span class="ic">💡</span><span><b>Stuck for ideas?</b> Ask their team what they'd like. Quietly.</span></li>
+      </ul>
+    </div>
+  </section>
+
+
+      </div>
+    <div class="steps" aria-label="How Secret Santa works">
+      <div class="whatis"><b>🎅 What is Secret Santa?</b>Everyone adds their name. A lucky draw secretly gives each person one colleague to buy a gift for. Everyone gives one gift and gets one gift, and nobody knows who their Santa is until the end.</div>
+      <div class="step" id="st1"><span class="step-icon" aria-hidden="true">📝</span><div><b>Step 1 · Join</b>Add your name and choose a PIN by <span class="dClose"></span>.</div></div>
+      <div class="step" id="st2"><span class="step-icon" aria-hidden="true">🎅</span><div><b>Draw · <span class="dDraw"></span></b>Unlock your recipient with your PIN.</div></div>
+      <div class="step" id="st3"><span class="step-icon" aria-hidden="true">🎁</span><div><b>Gift day · <span class="dGift"></span></b>Bring your wrapped gift to the office.</div></div>
+    </div>
+      </div>
+    </div>
+<div class="roster">
+      <h2>🎄 Who’s on Santa’s list?</h2>
+      <p class="sub" id="wallSub">The more, the merrier. Nudge your desk neighbour.</p>
+      <div class="wall" id="wall"><span class="empty">Loading…</span></div>
+    </div>
+  <section id="org" hidden>
+    <div class="card">
+      <h2>Organiser console</h2>
+      <div id="orgLogin">
+        <p class="sub">For the person running the draw.</p>
+        <form id="oForm" novalidate>
+          <label for="oKey">Organiser key</label>
+          <input id="oKey" type="password" autocomplete="off">
+          <button class="btn gold" type="submit">Open organiser panel</button>
+          <div class="msg" id="oMsg" role="status"></div>
+        </form>
+      </div>
+      <div id="orgPanel" hidden>
+        <p class="sub">Status: <span class="pill" id="oPhase"></span> · <b id="oCount"></b> people</p>
+        <div id="oOpenActions">
+          <button class="btn" type="button" id="oDraw">🎲 Run the lucky draw</button>
+          <p class="sub" style="margin-top:10px">Put this on the big screen: the draw plays a shuffle animation and never shows who got whom. Registrations close once it runs.</p>
+        </div>
+        <div id="oDrawnActions" hidden>
+          <p class="sub">Draw done. Everyone can now see their giftee in <b>My giftee</b>. To redo it (say, someone joined late), type UNDO and reopen registrations.</p>
+          <div class="inline"><input id="oUndoTxt" aria-label="Type UNDO to reopen registrations" placeholder="UNDO" autocomplete="off"><button class="btn small ghost" type="button" id="oUndo">Undo draw & reopen</button></div>
+        </div>
+        <div class="msg" id="oMsg2" role="status"></div>
+        <div class="table-wrap"><table class="tbl" id="oTbl"><thead><tr><th>Name</th><th>Team</th><th></th></tr></thead><tbody></tbody></table></div>
+        <button class="btn ghost" type="button" id="oOut">Log out</button>
+      </div>
+    </div>
+  </section>
+
+
+  </main>
+  <footer><span>🎄 Merry Christmas, LevelUp IAS!</span><span>Christmas gift exchange · 2026</span></footer>
+</div>
+<div id="stage" role="dialog" aria-modal="true" aria-label="Lucky draw">
+  <div class="stage-motifs" aria-hidden="true">🎄 🎅 🎁</div>
+  <div class="k" id="stK">Lucky draw in progress</div>
+  <div class="roll" id="stRoll">🎲</div>
+  <p id="stP">Shuffling every name in the hat…</p>
+  <button class="btn gold" type="button" id="stClose" hidden>Close</button>
+</div>
+
+<script>
+  // Defaults for opening this file on its own. On GitHub Pages, config.js (same folder) overrides them.
+  window.SANTA_CONFIG = {apiUrl:'',drawDate:'2026-12-21',drawTimeText:'5:45 PM',closesAt:'2026-12-21T17:14:00+05:30',closesText:'5:14 PM',giftDate:'2026-12-24',budgetText:'₹500–600'};
+  const santaConfigReady = new Promise(resolve => {
+    if (location.protocol === 'file:' || !/\/secret-santa\/(?:index\.html)?$/.test(location.pathname)) { resolve(); return; }
+    const config = document.createElement('script');
+    config.src = './config.js?v=' + Date.now();   // always fresh, so a cached demo config never sticks
+    config.onload = resolve;
+    config.onerror = () => {
+      // If configuration cannot be loaded, the demo remains explicit.
+      resolve();
+    };
+    document.head.appendChild(config);
+  });
+</script>
+<script>
+santaConfigReady.then(function(){
+(function(){
+  const CFG = Object.assign({apiUrl:'', drawDate:'2026-12-21', drawTimeText:'5:45 PM', closesAt:'2026-12-21T17:14:00+05:30', closesText:'5:14 PM', giftDate:'2026-12-24', budgetText:'₹500–600'}, window.SANTA_CONFIG||{});
+  const API = String(CFG.apiUrl||'').trim();
+  const DEMO = !API;
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => String(s).toLowerCase().replace(/\s+/g,' ').trim();
+  const store = {
+    get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+  let status = null;
+  let orgKey = (function(){ try{ return sessionStorage.getItem('santa_org')||''; }catch(e){ return ''; } })();
+
+  /* ---------- dates ---------- */
+  const day = iso => new Date(iso+'T00:00:00');
+  const fmt = iso => day(iso).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  const today = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+  const daysTo = iso => Math.round((day(iso)-today())/86400000);
+  const closesAt = new Date(CFG.closesAt);
+  const entriesClosed = () => (status && status.entriesClosed) || Date.now() >= closesAt.getTime();
+  $$('.dDraw').forEach(e=>e.textContent=fmt(CFG.drawDate)+(CFG.drawTimeText?', '+CFG.drawTimeText:''));
+  $$('.dClose').forEach(e=>e.textContent=fmt(CFG.closesAt.slice(0,10))+(CFG.closesText?', '+CFG.closesText:''));
+  $$('.dGift').forEach(e=>e.textContent=fmt(CFG.giftDate));
+  $$('.budgetTxt').forEach(e=>e.textContent=CFG.budgetText);
+  $('#sBudget').textContent = CFG.budgetText;
+  if (DEMO) $('#demoBar').hidden = false;
+
+  /* ---------- crypto ---------- */
+  async function pinHash(name, pin){
+    const data = new TextEncoder().encode('levelup-santa|'+norm(name)+'|'+pin);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /* ---------- backend ---------- */
+  async function call(action, payload){
+    payload = payload||{};
+    if (DEMO) return demo(action, payload);
+    try{
+      let r;
+      if (action==='status') r = await fetch(API+(API.includes('?')?'&':'?')+'action=status&t='+Date.now());
+      else r = await fetch(API, {method:'POST', body: JSON.stringify(Object.assign({action}, payload))});
+      return await r.json();
+    }catch(e){ return {ok:false, error:'Could not reach the server. Check your internet and try again.'}; }
+  }
+
+  // Same rules as the Apps Script, saved in this browser only.
+  function demo(action, p){
+    const db = store.get('santa_demo_v1') || {people:[], pairs:[]};
+    const save = () => store.set('santa_demo_v1', db);
+    const pub = () => ({ok:true, phase: db.pairs.length?'drawn':'open', count: db.people.length,
+      people: db.people.map(x=>({id:x.id,name:x.name,team:x.team}))});
+    const wait = v => new Promise(r=>setTimeout(()=>r(v), 250));
+    if (action==='status') return wait(pub());
+    if (action==='register'){
+      if (db.pairs.length) return wait({ok:false,error:'Sorry, the lucky draw is done and registrations are closed.'});
+      if ((p.name||'').trim().length<2) return wait({ok:false,error:'Please enter your full name.'});
+      if (db.people.some(x=>norm(x.name)===norm(p.name))) return wait({ok:false,error:'This name is already in. If that is you, you are all set. Add your surname if it is someone else.'});
+      const id = Math.random().toString(36).slice(2,12);
+      db.people.push({id, name:p.name.trim(), team:(p.team||'').trim(), hint:(p.hint||'').trim(), pin:p.pin, joinedAt:new Date().toISOString()});
+      save(); return wait({ok:true,id});
+    }
+    if (action==='reveal'){
+      const me = db.people.find(x=>x.id===p.id);
+      if (!me) return wait({ok:false,error:'Name not found.'});
+      if (me.pin!==p.pin) return wait({ok:false,error:'Wrong PIN. Try again.'});
+      const m = db.pairs.find(x=>x.santa===p.id);
+      if (!m) return wait({ok:false,error:'The lucky draw has not happened yet. Check back after the draw.'});
+      const g = db.people.find(x=>x.id===m.to);
+      return wait({ok:true, me:me.name, giftee:{name:g.name,team:g.team,hint:g.hint}});
+    }
+    if (action==='admin'){
+      if (p.key!=='demo') return wait({ok:false,error:'Wrong organiser key.'});
+      if (p.op==='list'){ const s=pub(); s.people=db.people.map(x=>({id:x.id,name:x.name,team:x.team,hint:x.hint,joinedAt:x.joinedAt})); return wait(s); }
+      if (p.op==='draw'){
+        if (db.pairs.length) return wait({ok:false,error:'The draw is already done.'});
+        if (db.people.length<3) return wait({ok:false,error:'Need at least 3 people for a draw.'});
+        const o = db.people.slice();
+        for (let i=o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; }
+        db.pairs = o.map((x,i)=>({santa:x.id, to:o[(i+1)%o.length].id}));
+        save(); return wait({ok:true,count:o.length});
+      }
+      if (p.op==='reset'){ db.pairs=[]; save(); return wait({ok:true}); }
+      if (p.op==='remove'){
+        if (db.pairs.length) return wait({ok:false,error:'Undo the draw before removing anyone.'});
+        db.people = db.people.filter(x=>x.id!==p.id); save(); return wait({ok:true});
+      }
+      if (p.op==='resetPin'){ const x=db.people.find(x=>x.id===p.id); if(!x) return wait({ok:false,error:'Not found.'}); x.pin=p.pin; save(); return wait({ok:true}); }
+    }
+    return wait({ok:false,error:'Unknown action.'});
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    if (!status || !status.ok) return;
+    const drawn = status.phase==='drawn';
+    const me = store.get('santa_me');
+    $('#sCount').textContent = status.count;
+    const d = daysTo(CFG.drawDate);
+    if (!drawn && !$('#revCard').hidden) hideReveal();
+    if (drawn){ $('#sDraw').textContent='Done ✓'; $('#sDrawL').textContent='lucky draw'; }
+    else if (d>1){ $('#sDraw').textContent=d+' days'; $('#sDrawL').textContent='to lucky draw'; }
+    else if (d===1){ $('#sDraw').textContent='Tomorrow'; $('#sDrawL').textContent='lucky draw'; }
+    else if (d===0){ $('#sDraw').textContent='Today'; $('#sDrawL').textContent='lucky draw'; }
+    else { $('#sDraw').textContent='Soon'; $('#sDrawL').textContent='lucky draw'; }
+    const g = daysTo(CFG.giftDate);
+    ['#st1','#st2','#st3'].forEach(s=>$(s).classList.remove('now'));
+    $(drawn ? (g<=0?'#st3':'#st2') : '#st1').classList.add('now');
+    $('#st1 b').textContent = (drawn || entriesClosed()) ? 'Join · Closed' : 'Join · Open';
+
+    // join
+    const closed = drawn || entriesClosed();
+    $('#joinClosed').hidden = !closed;
+    $('#jClosedTitle').textContent = drawn ? 'The draw is done' : 'Entries are closed';
+    $('#jClosedText').textContent = drawn ? 'Registrations are closed. Already joined? Use your PIN to discover your recipient.'
+      : 'Entries closed at ' + $('.dClose').textContent + '. The lucky draw is at ' + $('.dDraw').textContent + '. Already joined? Come back after the draw with your PIN.';
+    $('#jClosedReveal').hidden = !drawn;
+    if (closed){ $('#joinForm').hidden = true; $('#joinDone').hidden = true; }
+    else if ($('#joinDone').hidden) $('#joinForm').hidden = false;
+
+    // wall
+    const ppl = (status.people||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
+    $('#wall').innerHTML = ppl.length
+      ? ppl.map(p=>`<span class="chip${me&&me.id===p.id?' me':''}">${esc(p.name)}</span>`).join('')
+      : '<span class="empty">No one yet. Be the first Santa! 🎅</span>';
+    $('#wallSub').textContent = drawn ? `${ppl.length} Santas in the draw. Gifts on ${fmt(CFG.giftDate)}.` : 'The more, the merrier. Nudge your desk neighbour.';
+
+    // reveal
+    $('#revWait').hidden = drawn;
+    $('#revForm').hidden = !drawn || !$('#revCard').hidden;
+    $('#revWaitTxt').textContent = d>0 ? `Draw in ${d===1?'1 day':d+' days'}. Your PIN will unlock your giftee here.` : 'The organiser will run the draw soon. Check back in a bit.';
+    const sel = $('#rName'), cur = sel.value || (me && me.id) || '';
+    sel.innerHTML = '<option value="">Select your name</option>' + ppl.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.team?' · '+esc(p.team):''}</option>`).join('');
+    if (ppl.some(p=>p.id===cur)) sel.value = cur;
+  }
+
+  async function refresh(){
+    const s = await call('status');
+    if (s && s.ok){ status = s; render(); }
+    else if (!status){ $('#wall').innerHTML = `<span class="empty">${esc((s&&s.error)||'Could not load.')}</span>`; }
+  }
+
+  /* ---------- tabs ---------- */
+  function showTab(t){
+    if (t!=='reveal' && !$('#revCard').hidden) hideReveal();
+    $$('.tab').forEach(b=>{ b.setAttribute('aria-selected', String(b.dataset.tab===t)); b.tabIndex=b.dataset.tab===t?0:-1; });
+    $$('[data-panel]').forEach(p=>p.hidden = p.dataset.panel!==t);
+  }
+  $$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+  document.querySelector('.tabs').addEventListener('keydown', e=>{
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    const tabs=$$('.tab'); const i=tabs.findIndex(t=>t===document.activeElement);
+    if(i<0) return;
+    e.preventDefault();
+    const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    showTab(tabs[next].dataset.tab); tabs[next].focus();
+  });
+  $('#jGoReveal').addEventListener('click',()=>{showTab('reveal'); $('#tab-reveal').focus();});
+  $('#jClosedReveal').addEventListener('click',()=>{showTab('reveal'); $('#tab-reveal').focus();});
+  showTab('join');
+
+  /* ---------- join ---------- */
+  const digits = el => el.addEventListener('input',()=>{ el.value = el.value.replace(/\D/g,'').slice(0,4); });
+  ['#jPin','#jPin2','#rPin'].forEach(s=>digits($(s)));
+
+  $('#joinForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const msg = $('#jMsg'); msg.className='msg';
+    const name = $('#jName').value.replace(/\s+/g,' ').trim();
+    const pin = $('#jPin').value, pin2 = $('#jPin2').value;
+    if (name.length<2){ msg.className='msg err'; msg.textContent='Please enter your full name.'; $('#jName').focus(); return; }
+    if (!/^\d{4}$/.test(pin)){ msg.className='msg err'; msg.textContent='Your PIN needs exactly 4 digits.'; $('#jPin').focus(); return; }
+    if (pin!==pin2){ msg.className='msg err'; msg.textContent="The two PINs don't match."; $('#jPin2').focus(); return; }
+    const btn = $('#jBtn'); btn.disabled = true; btn.textContent = 'Adding you…';
+    let r;
+    try {
+      r = await call('register', {name, team:$('#jTeam').value.trim(), pin: await pinHash(name,pin)});
+    } catch (error) {
+      r = {ok:false,error:'A secure browser connection is required to protect your PIN.'};
+    }
+    btn.disabled = false; btn.textContent = 'Count me in 🎁';
+    if (!r.ok){ msg.className='msg err'; msg.textContent=r.error||'Something went wrong.'; return; }
+    store.set('santa_me', {id:r.id, name});
+    $('#joinForm').reset(); msg.textContent='';
+    $('#jDoneTitle').textContent = `You're in, ${name.split(' ')[0]}! 🎅`;
+    $('#joinForm').hidden = true; $('#joinDone').hidden = false;
+    refresh();
+  });
+  $('#jAgain').addEventListener('click', ()=>{ $('#joinDone').hidden = true; $('#joinForm').hidden = false; $('#jName').focus(); });
+
+  /* ---------- reveal ---------- */
+  $('#rForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const msg = $('#rMsg'); msg.className='msg';
+    const id = $('#rName').value, pin = $('#rPin').value;
+    const person = ((status && status.people)||[]).find(p=>p.id===id);
+    if (!person){ msg.className='msg err'; msg.textContent='Select your name first.'; return; }
+    if (!/^\d{4}$/.test(pin)){ msg.className='msg err'; msg.textContent='Enter your 4-digit PIN.'; return; }
+    const btn = $('#rBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+    let r;
+    try {
+      r = await call('reveal', {id, pin: await pinHash(person.name, pin)});
+    } catch (error) {
+      r = {ok:false,error:'A secure browser connection is required to protect your PIN.'};
+    }
+    btn.disabled = false; btn.textContent = 'Reveal my giftee';
+    if (!r.ok){ msg.className='msg err'; msg.textContent=r.error||'Something went wrong.'; return; }
+    $('#rPin').value=''; msg.textContent='';
+    $('#gName').textContent = r.giftee.name;
+    $('#gTeam').textContent = r.giftee.team || '';
+    $('#gHint').hidden = !r.giftee.hint;
+    $('#gHint').textContent = r.giftee.hint ? '💡 Their hint: ' + r.giftee.hint : '';
+    $('#revForm').hidden = true; $('#revCard').hidden = false;
+    $('#flip').classList.remove('on');
+    setTimeout(()=>{ if (!$('#revCard').hidden) $('#flip').classList.add('on'); }, matchMedia('(prefers-reduced-motion: reduce)').matches?0:450);
+  });
+  function hideReveal(){
+    $('#flip').classList.remove('on'); $('#revCard').hidden = true;
+    $('#revForm').hidden = !status || status.phase!=='drawn';
+    ['#gName','#gTeam','#gHint'].forEach(s=>$(s).textContent='');
+    $('#gHint').hidden=true; $('#rPin').value='';
+  }
+  $('#rHide').addEventListener('click', ()=>{hideReveal(); $('#rPin').focus();});
+
+  /* ---------- organiser ---------- */
+  function openOrg(){ $('#org').hidden = false; $('#org').scrollIntoView({behavior:'smooth'}); if (orgKey) loadOrg(); }
+  $('#orgLink').addEventListener('click', openOrg);
+  if (location.hash==='#organiser') setTimeout(openOrg, 50);
+
+  $('#oForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    orgKey = $('#oKey').value;
+    const ok = await loadOrg();
+    if (ok){ try{ sessionStorage.setItem('santa_org', orgKey); }catch(err){} $('#oKey').value=''; }
+  });
+  $('#oOut').addEventListener('click', ()=>{
+    orgKey=''; try{ sessionStorage.removeItem('santa_org'); }catch(e){}
+    $('#orgPanel').hidden = true; $('#orgLogin').hidden = false;
+  });
+
+  async function loadOrg(){
+    const r = await call('admin', {key:orgKey, op:'list'});
+    if (!r.ok){
+      $('#orgPanel').hidden = true; $('#orgLogin').hidden = false;
+      $('#oMsg').className='msg err'; $('#oMsg').textContent = r.error || 'Could not open.';
+      return false;
+    }
+    $('#oMsg').textContent='';
+    $('#orgLogin').hidden = true; $('#orgPanel').hidden = false;
+    const drawn = r.phase==='drawn';
+    $('#oPhase').className = 'pill ' + r.phase; $('#oPhase').textContent = drawn ? 'Draw done' : 'Registrations open';
+    $('#oCount').textContent = r.count;
+    $('#oOpenActions').hidden = drawn; $('#oDrawnActions').hidden = !drawn;
+    $('#oDraw').disabled = r.count < 3;
+    $('#oDraw').textContent = r.count < 3 ? 'Need at least 3 people to draw' : `🎲 Run the lucky draw (${r.count} people)`;
+    const rows = (r.people||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
+    $('#oTbl tbody').innerHTML = rows.map(p=>`
+      <tr data-id="${esc(p.id)}">
+        <td><b>${esc(p.name)}</b></td>
+        <td>${esc(p.team)||'<span class="h">–</span>'}${p.hint?`<div class="h">${esc(p.hint)}</div>`:''}
+          <div class="inline" data-pinbox hidden><input data-newpin class="pin" aria-label="New 4-digit PIN" type="password" inputmode="numeric" maxlength="4" placeholder="new PIN"><button class="btn small" data-savepin type="button">Save</button></div></td>
+        <td class="act">
+          <button class="btn small ghost" data-pinbtn type="button">Reset PIN</button>
+          ${drawn?'':'<button class="btn small ghost" data-rm type="button">Remove</button>'}
+        </td>
+      </tr>`).join('') || '<tr><td colspan="3" class="h">No one has joined yet.</td></tr>';
+    status = Object.assign({}, r, {people: r.people.map(p=>({id:p.id,name:p.name,team:p.team}))}); render();
+    return true;
+  }
+
+  // tap-twice confirm for anything that changes data
+  function armed(btn, label){
+    if (btn.dataset.armed==='1') return true;
+    const old = btn.textContent; btn.dataset.armed='1'; btn.textContent = label;
+    setTimeout(()=>{ if (btn.isConnected && btn.dataset.armed==='1'){ btn.dataset.armed=''; btn.textContent = old; } }, 4000);
+    return false;
+  }
+  const oMsg = (t, ok) => { $('#oMsg2').className = 'msg ' + (ok?'ok':'err'); $('#oMsg2').textContent = t; };
+
+  $('#oTbl').addEventListener('click', async e=>{
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    const id = tr.dataset.id, person = (status.people||[]).find(p=>p.id===id);
+    if (e.target.matches('[data-rm]')){
+      if (!armed(e.target, 'Tap again')) return;
+      const r = await call('admin', {key:orgKey, op:'remove', id});
+      oMsg(r.ok ? `Removed ${person?person.name:''}.` : r.error, r.ok); loadOrg();
+    }
+    if (e.target.matches('[data-pinbtn]')){ const b = tr.querySelector('[data-pinbox]'); b.hidden = !b.hidden; if(!b.hidden){ const i=b.querySelector('input'); digits(i); i.focus(); } }
+    if (e.target.matches('[data-savepin]')){
+      const v = tr.querySelector('[data-newpin]').value;
+      if (!/^\d{4}$/.test(v)){ oMsg('New PIN needs 4 digits.', false); return; }
+      if (!person){ oMsg('Refresh the organiser panel and try again.', false); return; }
+      let r;
+      try {
+        r = await call('admin', {key:orgKey, op:'resetPin', id, pin: await pinHash(person.name, v)});
+      } catch (error) {
+        r = {ok:false,error:'A secure browser connection is required to protect your PIN.'};
+      }
+      oMsg(r.ok ? `PIN reset for ${person.name}. Tell them the new PIN privately.` : r.error, r.ok);
+      if (r.ok){ tr.querySelector('[data-pinbox]').hidden = true; tr.querySelector('[data-newpin]').value=''; }
+    }
+  });
+
+  $('#oDraw').addEventListener('click', async ()=>{
+    const btn = $('#oDraw');
+    if (!armed(btn, 'Tap again to run the draw. This closes registrations.')) return;
+    btn.dataset.armed=''; btn.disabled = true;
+    await runDraw();
+    btn.disabled = false; loadOrg();
+  });
+
+  $('#oUndo').addEventListener('click', async ()=>{
+    if ($('#oUndoTxt').value.trim().toUpperCase()!=='UNDO'){ oMsg('Type UNDO first.', false); return; }
+    const r = await call('admin', {key:orgKey, op:'reset'});
+    $('#oUndoTxt').value='';
+    oMsg(r.ok ? 'Draw undone. Registrations are open again.' : r.error, r.ok);
+    loadOrg();
+  });
+
+  /* ---------- big-screen draw ---------- */
+  async function runDraw(){
+    const names = (status.people||[]).map(p=>p.name);
+    const st = $('#stage'), roll = $('#stRoll');
+    $('#stK').textContent = 'Lucky draw in progress'; $('#stP').textContent = 'Shuffling every name in the hat…';
+    $('#stClose').hidden = true; st.classList.add('show');
+    const req = call('admin', {key:orgKey, op:'draw'});
+    let delay = 60; const start = Date.now();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    await new Promise(res=>{
+      (function tick(){
+        roll.textContent = names.length ? names[Math.floor(Math.random()*names.length)] : '🎁';
+        if (reduced || Date.now()-start > 3800){ res(); return; }
+        if (Date.now()-start > 2400) delay += 25;
+        setTimeout(tick, delay);
+      })();
+    });
+    const r = await req;
+    if (r.ok){
+      $('#stK').textContent = 'Done!';
+      roll.textContent = `🎁 ${r.count} Santas matched`;
+      $('#stP').innerHTML = 'Everyone: open the Secret Santa page → <b>My giftee</b> → pick your name → enter your PIN.<br>Budget ' + esc(CFG.budgetText) + ' · Gifts on ' + esc(fmt(CFG.giftDate)) + ', in office. Shhh 🤫';
+      if (!reduced) confetti();
+    } else {
+      $('#stK').textContent = 'Draw did not run';
+      roll.textContent = '😬';
+      $('#stP').textContent = r.error || 'Something went wrong. Try again.';
+    }
+    $('#stClose').hidden = false; $('#stClose').focus();
+    refresh();
+  }
+  $('#stClose').addEventListener('click', ()=>{ $('#stage').classList.remove('show'); $('#oOut').focus(); });
+
+  function confetti(){
+    const c = document.createElement('canvas'); c.style.cssText='position:fixed;inset:0;z-index:60;pointer-events:none';
+    document.body.appendChild(c); const x = c.getContext('2d');
+    c.width = innerWidth*devicePixelRatio; c.height = innerHeight*devicePixelRatio; x.scale(devicePixelRatio,devicePixelRatio);
+    const cols = ['#E9C86A','#C9961A','#B3202A','#FBF6EC','#1F6B4A'];
+    const P = Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight*0.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
+    const t0 = performance.now();
+    (function f(t){
+      x.clearRect(0,0,innerWidth,innerHeight);
+      P.forEach(p=>{ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=.1; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore(); });
+      if (t-t0 < 3500) requestAnimationFrame(f); else c.remove();
+    })(t0);
+  }
+
+
+  refresh();
+  setInterval(()=>{ if (!document.hidden) refresh(); }, 30000);
+})();
+
+});
+</script>
+</body>
+</html>
